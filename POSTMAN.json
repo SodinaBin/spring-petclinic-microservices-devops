@@ -1,0 +1,251 @@
+{
+  "info": {
+    "name": "Spring PetClinic Microservices",
+    "description": "Complete API collection for Spring PetClinic microservices",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "customers_service", "value": "http://localhost:8081"},
+    {"key": "visits_service", "value": "http://localhost:8082"},
+    {"key": "vets_service", "value": "http://localhost:8083"},
+    {"key": "api_gateway", "value": "http://localhost:8085"},
+    {"key": "discovery_server", "value": "http://localhost:8761"},
+    {"key": "admin_server", "value": "http://localhost:9080"}
+  ],
+  "item": [
+    {
+      "name": "🏥 Health Checks",
+      "item": [
+        {
+          "name": "Customers Health",
+          "request": {"method": "GET", "url": "{{customers_service}}/actuator/health"}
+        },
+        {
+          "name": "Visits Health", 
+          "request": {"method": "GET", "url": "{{visits_service}}/actuator/health"}
+        },
+        {
+          "name": "Vets Health",
+          "request": {"method": "GET", "url": "{{vets_service}}/actuator/health"}
+        },
+        {
+          "name": "API Gateway Health",
+          "request": {"method": "GET", "url": "{{api_gateway}}/actuator/health"}
+        }
+      ]
+    },
+    {
+      "name": "🔍 Database Inspection",
+      "item": [
+        {
+          "name": "Get Pet Types (Required for pets)",
+          "request": {"method": "GET", "url": "{{customers_service}}/petTypes"}
+        },
+        {
+          "name": "Check if data exists - Customers",
+          "request": {"method": "GET", "url": "{{customers_service}}/owners"}
+        },
+        {
+          "name": "Check if data exists - Vets",
+          "request": {"method": "GET", "url": "{{vets_service}}/vets"}
+        }
+      ]
+    },
+    {
+      "name": "👥 Customers Service",
+      "item": [
+        {
+          "name": "Get All Customers",
+          "request": {"method": "GET", "url": "{{customers_service}}/owners"}
+        },
+        {
+          "name": "Create Customer (Fixed)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Accept", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw", 
+              "raw": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Doe\",\n  \"address\": \"123 Main Street\",\n  \"city\": \"Springfield\",\n  \"telephone\": \"555-123-4567\"\n}"
+            },
+            "url": "{{customers_service}}/owners"
+          }
+        },
+        {
+          "name": "Get Customer by ID",
+          "request": {"method": "GET", "url": "{{customers_service}}/owners/1"}
+        },
+        {
+          "name": "Update Customer",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Accept", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"John\",\n  \"lastName\": \"Smith\",\n  \"address\": \"456 Oak Avenue\",\n  \"city\": \"Springfield\",\n  \"telephone\": \"555-987-6543\"\n}"
+            },
+            "url": "{{customers_service}}/owners/1"
+          }
+        },
+        {
+          "name": "Get Customer's Pets",
+          "request": {"method": "GET", "url": "{{customers_service}}/owners/1/pets"}
+        },
+        {
+          "name": "Add Pet to Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Accept", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Buddy\",\n  \"birthDate\": \"2020-01-15\",\n  \"type\": {\n    \"id\": 1,\n    \"name\": \"dog\"\n  }\n}"
+            },
+            "url": "{{customers_service}}/owners/1/pets"
+          }
+        }
+      ]
+    },
+    {
+      "name": "🏥 Visits Service", 
+      "item": [
+        {
+          "name": "Get Pet Visits (After creating pet)",
+          "request": {"method": "GET", "url": "{{visits_service}}/pets/1/visits"}
+        },
+        {
+          "name": "Create Visit for Pet",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Accept", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2025-08-21\",\n  \"description\": \"Regular checkup and vaccination\"\n}"
+            },
+            "url": "{{visits_service}}/pets/1/visits"
+          }
+        },
+        {
+          "name": "Get All Visits for Pet",
+          "request": {"method": "GET", "url": "{{visits_service}}/pets/1/visits"}
+        }
+      ]
+    },
+    {
+      "name": "👨‍⚕️ Vets Service",
+      "item": [
+        {
+          "name": "Get All Vets",
+          "request": {"method": "GET", "url": "{{vets_service}}/vets"}
+        },
+        {
+          "name": "Create Vet (if endpoint exists)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Accept", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Dr. Sarah\",\n  \"lastName\": \"Johnson\",\n  \"specialties\": [\n    {\n      \"id\": 1,\n      \"name\": \"surgery\"\n    }\n  ]\n}"
+            },
+            "url": "{{vets_service}}/vets"
+          }
+        },
+        {
+          "name": "Get Vet by ID",
+          "request": {"method": "GET", "url": "{{vets_service}}/vets/1"}
+        }
+      ]
+    },
+    {
+      "name": "🚪 API Gateway Routes",
+      "item": [
+        {
+          "name": "Gateway - Get Customers",
+          "request": {"method": "GET", "url": "{{api_gateway}}/api/customer/owners"}
+        },
+        {
+          "name": "Gateway - Create Customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {"key": "Content-Type", "value": "application/json"},
+              {"key": "Accept", "value": "application/json"}
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"Alice\",\n  \"lastName\": \"Wilson\",\n  \"address\": \"789 Pine Street\",\n  \"city\": \"Springfield\",\n  \"telephone\": \"555-111-2222\"\n}"
+            },
+            "url": "{{api_gateway}}/api/customer/owners"
+          }
+        },
+        {
+          "name": "Gateway - Get Vets",
+          "request": {"method": "GET", "url": "{{api_gateway}}/api/vet/vets"}
+        },
+        {
+          "name": "Gateway - Get Pet Visits",
+          "request": {"method": "GET", "url": "{{api_gateway}}/api/visit/pets/1/visits"}
+        }
+      ]
+    },
+    {
+      "name": "📊 Infrastructure & Monitoring",
+      "item": [
+        {
+          "name": "Discovery Server (Eureka)",
+          "request": {"method": "GET", "url": "{{discovery_server}}"}
+        },
+        {
+          "name": "Admin Server Dashboard",
+          "request": {"method": "GET", "url": "{{admin_server}}"}
+        },
+        {
+          "name": "Config Server Health",
+          "request": {"method": "GET", "url": "http://localhost:8888/actuator/health"}
+        },
+        {
+          "name": "Prometheus Metrics",
+          "request": {"method": "GET", "url": "http://localhost:9091/metrics"}
+        },
+        {
+          "name": "Zipkin Tracing",
+          "request": {"method": "GET", "url": "http://localhost:9411/api/v2/services"}
+        }
+      ]
+    },
+    {
+      "name": "🔧 Debugging & Actuator",
+      "item": [
+        {
+          "name": "Customers - Environment Info",
+          "request": {"method": "GET", "url": "{{customers_service}}/actuator/env"}
+        },
+        {
+          "name": "Customers - Application Info",
+          "request": {"method": "GET", "url": "{{customers_service}}/actuator/info"}
+        },
+        {
+          "name": "Customers - Metrics",
+          "request": {"method": "GET", "url": "{{customers_service}}/actuator/metrics"}
+        },
+        {
+          "name": "Check Database Connection",
+          "request": {"method": "GET", "url": "{{customers_service}}/actuator/health/db"}
+        }
+      ]
+    }
+  ]
+}
